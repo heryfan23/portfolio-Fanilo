@@ -1,0 +1,340 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio - Développeur Python & Odoo</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+    <script src="{% static 'js/scripts.js' %}" defer></script>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <div class="logo"><span>&lt;Fanilo/&gt;</span></div>
+            <div class="nav-toggle" id="navToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#accueil">Accueil</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#projets">Projets</a></li>
+                <li><a href="#competences">Compétences</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="accueil" class="hero">
+        <div class="hero-container">
+            <div class="hero-text">
+                <h1>Soaheriniaina Fanilo</h1>
+                <h2 class="typing_style">Développeur Python • <span class="typing-effect">Odoo • Web • Mobile • Logiciels</span></h2>
+                <div class="terminal">
+                    <div class="terminal-header">
+                        <div class="terminal-dot dot-red"></div>
+                        <div class="terminal-dot dot-yellow"></div>
+                        <div class="terminal-dot dot-green"></div>
+                    </div>
+                    <div class="terminal-content">
+                        <div>$ python3 -c "print('Bonjour, je suis Soaheriniaina Fanilo, développeur Python, Odoo, Web & Mobile !')"</div>
+                        <div>Bonjour, je suis Soaheriniaina Fanilo, développeur Python, Odoo, Web & Mobile !</div>
+                        <div>$ echo $CONTACT_INFO</div>
+                        <div id="odoo-expert">Odoo 17.0 Expert Level • <span class="odoo-time"></span><span class="cursor">_</span></div>
+                        <div id="contact-info">Email: heriniainafanilo9@gmail.com • WhatsApp: +261 33 32 927 07</div>
+                    </div>
+                </div>
+                <div class="">
+                    <!-- <a href="#services" class="cta-button">Découvrir mes services</a> -->
+                    <a href="{% static 'cv/CV Fanilo.pdf' %}" class="cta-button " download><i class="fas fa-download"></i> Télécharger mon CV</a>
+                </div>
+            </div>
+            <div class="hero-image">
+                <div class="profile-image-wrapper">
+                    <img src="{% static 'images/photo_3.jpeg' %}" alt="Photo de profil" class="profile-image">
+                    <div class="profile-border"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="section">
+        <h2 class="fade-in">Mes Services</h2>
+        <div class="services-grid">
+            <div class="service-card fade-in">
+                <div class="service-icon"><i class="fas fa-cogs"></i></div>
+                <h3>Développement Odoo</h3>
+                <p>Personnalisation et développement de modules Odoo sur mesure. Migration, intégration API, optimisation des processus métier et formation utilisateur.</p>
+            </div>
+            <div class="service-card fade-in">
+                <div class="service-icon"><i class="fas fa-globe"></i></div>
+                <h3>Création Sites Web</h3>
+                <p>Développement d'applications web modernes avec Python (Django, bases de données. Sites responsives, performants et sécurisés.</p>
+            </div>
+            <div class="service-card fade-in">
+                <div class="service-icon"><i class="fas fa-mobile-alt"></i></div>
+                <h3>Applications Mobile</h3>
+                <p>Création d'APK Android avec Kivy/PyQt ou développement hybride. Applications cross-platform performantes et interface utilisateur intuitive.</p>
+            </div>
+            <div class="service-card fade-in">
+                <div class="service-icon"><i class="fas fa-desktop"></i></div>
+                <h3>Logiciels Desktop</h3>
+                <p>Développement d'applications desktop avec Python (Tkinter/PyQt/Kivy). Solutions sur mesure pour automatisation et gestion de données.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projets Section -->
+    <section id="projets" class="section">
+                <h2 class="fade-in">Projets Réalisés</h2>
+                <div style="text-align:center; margin-bottom:30px;">
+                      <button class="cta-button" id="btnSites" onclick="toggleSitesWeb()">Voir mes sites web Django</button>
+                      <button class="cta-button" id="btnVideos" onclick="toggleVideos()">Voir les vidéos de logiciels</button>
+                </div>
+                <div id="affichage-projets"></div>
+        <div class="projects-grid">
+            <div class="project-card fade-in">
+                <div class="project-image"><i class="fas fa-chart-bar"></i></div>
+                <div class="project-content">
+                    <h3>ERP Odoo Personnalisé</h3>
+                    <p>Système de gestion complet pour entreprise manufacturière avec modules inventory, accounting, et CRM personnalisés.</p>
+                    <div class="tech-tags">
+                        <span class="tech-tag">Python</span>
+                        <span class="tech-tag">Odoo 17</span>
+                        <span class="tech-tag">PostgreSQL</span>
+                        <span class="tech-tag">XML</span>
+                    </div>
+                </div>
+            </div>
+            <div class="project-card fade-in">
+                <div class="project-image"><i class="fas fa-shopping-cart"></i></div>
+                <div class="project-content">
+                    <h3>E-commerce Django</h3>
+                    <p>Plateforme e-commerce complète avec paiement en ligne, gestion stocks, et tableau de bord administrateur.</p>
+                    <div class="tech-tags">
+                        <span class="tech-tag">Django</span>
+                        <span class="tech-tag">Notion React</span>
+                        <span class="tech-tag">Stripe</span>
+                    </div>
+                </div>
+            </div>
+            <div class="project-card fade-in">
+                <div class="project-image"><i class="fas fa-mobile-screen"></i></div>
+                <div class="project-content">
+                    <h3>App Mobile Kivy</h3>
+                    <p>Application de gestion de tâches avec synchronisation cloud, notifications push et interface moderne.</p>
+                    <div class="tech-tags">
+                        <span class="tech-tag">Python</span>
+                        <span class="tech-tag">Kivy</span>
+                        <span class="tech-tag">SQLite</span>
+                        <span class="tech-tag">Firebase</span>
+                    </div>
+                </div>
+            </div>
+            <div class="project-card fade-in">
+                <div class="project-image"><i class="fas fa-cog"></i></div>
+                <div class="project-content">
+                    <h3>Logiciel Automatisation</h3>
+                    <p>Suite d'outils d'automatisation pour traitement de données, rapports automatiques et intégrations API.</p>
+                    <div class="tech-tags">
+                        <span class="tech-tag">Python</span>
+                        <span class="tech-tag">PyQt6</span>
+                        <span class="tech-tag">Pandas</span>
+                        <span class="tech-tag">APIs REST</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Compétences Section -->
+    <section id="competences" class="section">
+        <h2 class="fade-in">Compétences Techniques</h2>
+        <div class="skills-container">
+            <div class="skill-category fade-in">
+                <h3>Backend & Frameworks</h3>
+                <div class="skill-item">
+                    <div class="skill-name">
+                        <span>Python</span>
+                        <span>65%</span>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-progress" style="width: 65%"></div>
+                    </div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-name">
+                        <span>Odoo</span>
+                        <span>54%</span>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-progress" style="width: 54%"></div>
+                    </div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-name">
+                        <span>Django</span>
+                        <span>60%</span>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-progress" style="width: 60%"></div>
+                    </div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-name">
+                        <span>PhP</span>
+                        <span>20%</span>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-progress" style="width: 20%"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="skill-category fade-in">
+                <h3>Frontend & Mobile</h3>
+                <div class="skill-item">
+                    <div class="skill-name">
+                        <span>HTML/CSS/JS</span>
+                        <span>80%</span>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-progress" style="width: 80%"></div>
+                    </div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-name">
+                        <span>XML</span>
+                        <span>40%</span>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-progress" style="width: 40%"></div>
+                    </div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-name">
+                        <span>Kivy md</span>
+                        <span>50%</span>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-progress" style="width: 50%"></div>
+                    </div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-name">
+                        <span>PyQt/Tkinter</span>
+                        <span>75%</span>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-progress" style="width: 75%"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="skill-category fade-in">
+                <h3>Bases de Données & Outils</h3>
+                <div class="skill-item">
+                    <div class="skill-name">
+                        <span>PostgreSQL</span>
+                        <span>55%</span>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-progress" style="width: 55%"></div>
+                    </div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-name">
+                        <span>MySQL</span>
+                        <span>40%</span>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-progress" style="width: 40%"></div>
+                    </div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-name">
+                        <span>Git</span>
+                        <span>50%</span>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-progress" style="width: 50%"></div>
+                    </div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-name">
+                        <span>Docker</span>
+                        <span>15%</span>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-progress" style="width: 15%"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section">
+        <h2 class="fade-in">Contactez-moi</h2>
+        {% if success or erreur %}
+            <script>
+                window.addEventListener('DOMContentLoaded', function() {
+                    var contactSection = document.getElementById('contact');
+                    if (contactSection) {
+                        contactSection.scrollIntoView({behavior: 'smooth', block: 'start'});
+                    }
+                });
+            </script>
+        {% endif %}
+        {% if success %}
+            <div class="alert alert-success" style="background:#e6fff2;color:#009966;padding:12px 18px;border-radius:8px;margin-bottom:18px;text-align:center;width: 50%;">{{ success }}</div>
+        {% endif %}
+        {% if erreur and not success %}
+            <div class="alert alert-danger" style="background:#ffeaea;color:#c00;padding:12px 18px;border-radius:8px;margin-bottom:18px;text-align:center;width: 50%;">{{ erreur }}</div>
+        {% endif %}
+        <form class="contact-form fade-in" method="POST" action="{% url 'envoyer_message' %}">
+            {% csrf_token %}
+            <div class="form-group">
+                <label for="nom">Nom complet</label>
+                <input type="text" id="nom" name="nom" required value="{{ nom|default:'' }}">
+            </div>
+            <div class="form-group">
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" required value="{{ email|default:'' }}">
+            </div>
+            <!-- WhatsApp -->
+            <div class="form-group">
+                <label for="whatsapp">Whatsapp</label>
+                <input type="text" id="whatsapp" name="whatsapp" value="{{ whatsapp|default:'' }}">
+            </div>
+            <div class="form-group">
+                <label for="projet">Type de projet</label>
+                <input type="text" id="projet" name="projet" placeholder="Odoo, Site web, App mobile, Logiciel..." value="{{ projet|default:'' }}">
+            </div>
+            <div class="form-group">
+                <label for="message">Message</label>
+                <textarea id="message" name="message" rows="5" required>{{ message|default:'' }}</textarea>
+            </div>
+            <button type="submit" class="cta-button">Envoyer le message</button>
+        </form>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="social-links">
+            <a href="https://github.com/heryfan23/" title="GitHub" target="_blank"><i class="fab fa-github"></i></a>
+            <a href="https://www.linkedin.com/in/fanilo-hery-ny-aina-a671b22a1" title="linkedin" target="_blank"><i class="fab fa-linkedin"></i></a>
+            <a href="mailto:heriniainafanilo9@gmail.com" title="Email"><i class="fas fa-envelope" target="_blank"></i></a>
+            <a href="https://wa.me/261333292707" title="WhatsApp"><i class="fab fa-whatsapp" target="_blank"></i></a>
+        </div>
+        <p>&copy; 2025 Soaheriniaina Fanilo - Développeur Python & Odoo. Tous droits réservés.</p>
+    </footer>
+</body>
+</html>
